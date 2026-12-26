@@ -1,0 +1,11 @@
+node_modules/
+dist/
+responsive.html
+.vercel/
+.env*
+*.pem
+*.key
+*.log
+.DS_Store
+work/
+outputs/
