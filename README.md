@@ -24,7 +24,8 @@ The build creates a static site in `dist/`. Open `dist/index.html` to preview th
 
 ## Edit the site
 
-- `content.js` contains projects, experience, leadership, education and contact links.
+- `content.js` contains leadership, education and contact links.
+- `projects.js` contains the project cards. Edit `sections.js` for skills, roles and the campus switch.
 - `build.js` contains the React components and page metadata.
 - `drawing.js` generates the campus illustration.
 - `public/` contains the stylesheet and the public resume PDF. Review any replacement PDF for private contact details.

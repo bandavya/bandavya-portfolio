@@ -1,9 +1,10 @@
 const fs=require('node:fs')
 const {createElement:h}=require('react')
 const {renderToStaticMarkup}=require('react-dom/server')
-const {email,github,linkedin,resume,projects,jobs,leadership,schools}=require('./content')
+const {email,github,linkedin,resume,projects,leadership,schools}=require('./content')
 const link=(href,label,cls='')=>h('a',{href,className:cls,download:href===resume||undefined},label)
-const nav=['Projects','Experience','Leadership','About','Education','Contact']
+const {Project,Campus,Skills,Experience}=require('./sections')
+const nav=['Home','About','Education','Experience','Skills','Projects','Leadership','Contact']
 const socials=()=>h('div',{className:'links'},link(linkedin,'LinkedIn ↗'),link(github,'GitHub ↗'))
 function Header(){
  return h('header',null,link('#home','BD.','logo'),
@@ -13,17 +14,11 @@ function Header(){
 function Intro(){
  return h('section',{className:'intro','aria-label':'Introduction'},
  h('div',null,h('div',{className:'status'},'Open to summer 2027 internships'),
- h('h1',null,'Bandavya',h('br'), 'Devireddy'),
- h('h2',null,'Data scientist & software engineer'),
- h('p',null,'I’m studying data science at Columbia University. Previously, as a Technology Officer at Citi, I built data pipelines and automated reporting.'),
+ h('div',{className:'hello'},'Hello ',h('span',{'aria-hidden':true},'👋')),h('h1',null,'Bandavya',h('br'), 'Devireddy'),
+ h('h2',null,'Data science & software engineering'),
+ h('p',null,'I’m a master’s student in Data Science at Columbia University. Before Columbia, I spent two years at Citi building banking applications and data pipelines.'),
  h('div',{className:'actions'},link('#projects','View projects ↓','button'),socials())),
- h('figure',null,h('img',{src:'library.svg',width:620,height:440,alt:'Line drawing inspired by Low Memorial Library at Columbia University'}),h('figcaption',null,'Low Memorial Library   /   New York, NY')))
-}
-function Project({item,index}){
- const [name,field,title,body,stack,repo]=item
- return h('article',{className:'project'},h('div',{className:'label'},'0'+(index+1)+'   /   '+field),
- h('h3',null,name),h('strong',null,title),body&&h('p',null,body),stack&&h('small',null,stack),
- repo&&link(github+'/'+repo,'View on GitHub ↗','repo'))
+ h(Campus))
 }
 function Rows({items}){
  return h('div',null,...items.map(([date,org,role,body])=>h('article',{className:'row'},h('small',null,date),h('div',null,h('h3',null,org),h('strong',null,role),h('p',null,body)))))
@@ -37,16 +32,27 @@ function App(){
  h('meta',{name:'description',content:'Columbia MS Data Science student and former Citi Technology Officer. Explore Bandavya Devireddy’s data engineering, machine learning and software projects.'}),
  h('link',{rel:'stylesheet',href:'style.css'})),
  h('body',{id:'home'},link('#main','Skip to content','skip'),h(Header),
- h('main',{id:'main'},h(Intro),h(Section,{name:'Projects'},h('div',{className:'grid'},...projects.map((item,index)=>h(Project,{item,index})))),
- h(Section,{name:'Experience'},h(Rows,{items:jobs})),
- h(Section,{name:'Leadership'},h(Rows,{items:leadership})),
- h(Section,{name:'About'},h('div',null,h('p',null,'At Citi, I moved from building interfaces for banking teams to managing the data behind them. I’m interested in both ends of that process, from checking what enters a pipeline to deciding how a person should see a model’s predictions.'),
- h('p',null,'At Columbia, I’m studying natural language processing, probability and statistics. I’m looking for internships in data science, data engineering, applied AI and machine learning, or software engineering.'),
- h('strong',null,'Tools I use'),h('p',null,'Python, SQL, PySpark, Hive, scikit-learn, React, Node.js and AWS.'))),
+ h('main',{id:'main'},h(Intro),
+ h(Section,{name:'About'},h('div',null,
+ h('p',null,'I studied Computer Science at NIT Trichy. At Citi, I worked first on the applications banking teams used and later on the pipelines that supplied data to global systems.'),
+ h('p',null,'That experience drew me to the analytical side of data engineering. I became interested in how the quality of the underlying data affects the patterns we identify and the conclusions we draw. At Columbia, I’m exploring those questions through coursework in probability, statistics, and natural language processing.'),
+ h('p',null,'My current interests are data science, data engineering, and applied AI. I’m also open to software engineering roles.'),
+ h('details',{className:'aside'},h('summary',null,'Outside of work'),h('p',null,'I hold a second-degree black belt in taekwondo. In my free time, I enjoy mystery and crime novels, puzzles, and strategy games, especially chess and Catan.')))),
  h(Section,{name:'Education'},h(Rows,{items:schools})),
- h(Section,{name:'Contact'},h('div',null,link('mailto:'+email,email,'email'),socials(),link(resume,'Download resume ↓','repo')))),
+ h(Section,{name:'Experience'},h(Experience)),
+ h(Section,{name:'Skills'},h(Skills)),
+ h(Section,{name:'Projects'},h('div',{className:'grid'},...projects.map((item,index)=>h(Project,{item,index})))),
+ h(Section,{name:'Leadership'},h('div',null,h('h3',null,'NIT Trichy'),...leadership.map(([,role,group,body])=>h('article',{className:'company'},h('h4',null,role,' | ',group),h('p',null,body))))),
+ h(Section,{name:'Contact'},h('div',null,h('p',null,'I’m available for summer 2027 internships. For opportunities or questions about my work, please reach me by email or LinkedIn.'),link('mailto:'+email,email,'email'),socials(),link(resume,'Download resume ↓','repo')))),
  h('footer',null,'© 2026 Bandavya Devireddy',link('#home','Back to top ↑'))))
 }
 fs.cpSync('public','dist',{recursive:true})
 fs.writeFileSync('dist/library.svg',require('./drawing'))
 fs.writeFileSync('dist/index.html','<!doctype html>'+renderToStaticMarkup(h(App)))
+
+const evening=require('./drawing').replaceAll('#214eac','#adcaff').replaceAll('#faf9f6','#193460')
+ .replace('<defs>', '<rect width="620" height="440" rx="22" fill="#122448" stroke="none"/><defs>')
+ .replace('</svg>', '<g fill="#ffe4a4" stroke="none"><path d="M505 36a22 22 0 1 0 22 29A24 24 0 0 1 505 36Z"/>'+
+ Array.from({length:32},(_,i)=>'<circle cx="'+(34+i*127%550)+'" cy="'+(15+i*47%112)+'" r="'+(i%3?1:1.7)+'"/>').join('')+
+ [69,111,489,531].map(x=>'<rect x="'+x+'" y="265" width="16" height="52"/>').join('')+'</g></svg>')
+fs.writeFileSync('dist/evening.svg',evening)
