@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<title>Bandavya Lalitha Devireddy</title>
+<rect width="64" height="64" rx="13" fill="#06143d"/>
+<path fill="#acc8ff" d="M22 12H38C66 12 66 52 38 52H22L30 48H37C55 48 55 16 37 16H30Z"/>
+<path fill="#fff7e6" stroke="#06143d" stroke-width="1" fill-rule="evenodd" d="M6 12H21C36 12 36 28 26 31C38 33 36 52 21 52H6V49Q10 49 10 46V18Q10 15 6 15ZM18 16V29H20C27 29 27 16 20 16ZM18 33V48H20C29 48 29 33 20 33Z"/>
+</svg>

@@ -3,7 +3,7 @@ const {github}=require('./content')
 const employers=[
  ['Citi','Pune, India',null,[
  ["Technology Analyst 2 · Wealth Management", "July 2025 – July 2026", "Managed data transfers from regional Hive tables to global tables. Prepared Parquet files, filtered confidential fields using metadata classifications, and verified data completeness before ingestion. Monitored and maintained over 150 AutoSys workflows."],
- ["Technology Analyst 1 · Commercial Banking", "July 2024 – July 2025", "Automated reporting and internal workflows in Python, reducing manual effort by approximately 85–90%. Contributed to the migration of three Java APIs to Python and added inline validation to React data tables."],
+ ["Technology Analyst 1 · CCB Tech – Banking & International", "July 2024 – July 2025", "Automated reporting and internal workflows in Python, reducing manual effort by approximately 85–90%. Contributed to the migration of three Java APIs to Python and added inline validation to React data tables."],
  ["Summer Technology Analyst", "May 2023 – July 2023", "Upgraded applications from Node.js 14 to 18, verified compatibility with React 18, and documented the migration process for future upgrades."]]],
  ['Ideal Solutions','Bangalore, India','May 2022 – July 2022',[
  ["Data Management Intern", null, "Completed practical exercises in data quality, governance, and lineage using Informatica, Collibra, Ab Initio, and Tableau. "]]]

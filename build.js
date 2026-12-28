@@ -33,9 +33,9 @@ function ThemeSwitch(){
  icon('M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z'))
 }
 function Header(){
- return h('header',null,h(ThemeSwitch),
+ return h('header',null,h('a',{className:'brand',href:'#home','aria-label':'Bandavya Devireddy home'},h('img',{src:'favicon.svg',alt:'BD',width:44,height:44})),
  h('nav',{'aria-label':'Main'},...nav.map(n=>link('#'+n.toLowerCase(),n))),
- link(resume,'Resume ↓','download'))
+ h('div',{className:'controls'},h(ThemeSwitch),link(resume,'Resume ↓','download')))
 }
 function Intro(){
  return h('section',{className:'intro','aria-label':'Introduction'},
@@ -52,23 +52,28 @@ function Rows({items}){
 function Section({name,children}){
  return h('section',{id:name.toLowerCase()},h('h2',null,name==='Projects'?'Selected projects':name),children)
 }
+const site='https://bandavya-portfolio.vercel.app/'
+const description='Bandavya Devireddy is a Data Science master’s student at Columbia University and a former Technology Analyst at Citi with experience in software development and data engineering.'
 function App(){
  return h('html',{lang:'en'},h('head',null,h('meta',{charSet:'utf-8'}),h('meta',{name:'viewport',content:'width=device-width, initial-scale=1'}),
  h('title',null,'Bandavya Devireddy | Data Science & Software Engineering'),
- h('meta',{name:'description',content:'Columbia MS Data Science student and former Citi Technology Officer. Explore Bandavya Devireddy’s data engineering, machine learning and software projects.'}),
+ h('meta',{name:'description',content:description}),
+ h('link',{rel:'icon',type:'image/svg+xml',href:'favicon.svg'}),
+ ...Object.entries({'og:type':'website','og:title':'Bandavya Devireddy | Data Science & Software Engineering','og:description':description,'og:url':site,'og:image':site+'portfolio.jpg','og:image:alt':'Bandavya Devireddy, Data Science and Software Engineering, with an illustration of Low Library'}).map(([property,content])=>h('meta',{property,content})),
+ h('meta',{name:'twitter:card',content:'summary_large_image'}),
  h('script',{dangerouslySetInnerHTML:{__html:'('+themeSetup.toString()+')()'}}),h('link',{rel:'stylesheet',href:'style.css'})),
  h('body',{id:'home'},link('#main','Skip to content','skip'),h(Header),
  h('main',{id:'main'},h(Intro),
  h(Section,{name:'About'},h('div',null,
- h('p',null,'I studied Computer Science at NIT Trichy. At Citi, I worked first on the applications banking teams used and later on the pipelines that supplied data to global systems.'),
- h('p',null,'That experience drew me to the analytical side of data engineering. I became interested in how the quality of the underlying data affects the patterns we identify and the conclusions we draw. At Columbia, I’m exploring those questions through coursework in probability, statistics, and natural language processing.'),
+ h('p',null,'I studied Computer Science at NIT Trichy. In my first year at Citi, I worked on banking applications. In my second, I worked on the pipelines that moved data from regional Hive tables into global ones.'),
+ h('p',null,'Before each transfer, I had to check that the data was complete and that confidential fields were excluded. That work got me interested in what happens after the data arrives. At Columbia, I’m studying probability, statistics, and natural language processing to better understand what conclusions the data can support.'),
  h('p',null,'My current interests are data science, data engineering, and applied AI. I’m also open to software engineering roles.'),
  h('details',{className:'aside'},h('summary',null,'Outside of work'),h('p',null,'I hold a second-degree black belt in taekwondo. In my free time, I enjoy mystery and crime novels, puzzles, and strategy games, especially chess and Catan.')))),
  h(Section,{name:'Education'},h(Rows,{items:schools})),
  h(Section,{name:'Experience'},h(Experience)),
  h(Section,{name:'Skills'},h(Skills)),
  h(Section,{name:'Projects'},h('div',{className:'grid'},...projects.map((item,index)=>h(Project,{item,index})))),
- h(Section,{name:'Leadership'},h('div',null,h('h3',null,'NIT Trichy'),...leadership.map(([,role,group,body])=>h('article',{className:'company'},h('h4',null,role,' | ',group),h('p',null,body))))),
+ h(Section,{name:'Leadership'},h('div',null,h('h3',null,'Columbia University'),h('p',null,'Volunteer | DSI Student Council'),h('h3',null,'NIT Trichy'),...leadership.map(([,role,group,body])=>h('article',{className:'company'},h('h4',null,role,' | ',group),h('p',null,body))))),
  h(Section,{name:'Contact'},h('div',null,h('p',null,'I’m available for summer 2027 internships. For opportunities or questions about my work, please reach me by email or LinkedIn.'),link('mailto:'+email,email,'email'),socials(),link(resume,'Download resume ↓','repo')))),
  h('footer',null,'© 2026 Bandavya Devireddy',link('#home','Back to top ↑'))))
 }
@@ -78,7 +83,12 @@ fs.writeFileSync('dist/index.html','<!doctype html>'+renderToStaticMarkup(h(App)
 
 const evening=require('./drawing').replaceAll('#214eac','#adcaff').replaceAll('#faf9f6','#193460')
  .replace('<defs>', '<rect width="620" height="440" rx="22" fill="#122448" stroke="none"/><defs>')
+ .replace('<path d="M0 3L3 0"', '<rect width="3" height="3" fill="#193460" stroke="none"/><path d="M0 3L3 0"')
+ // Light the existing facade windows before painting the foreground trees.
+ .replace(/<rect x="(67|109|487|529)" y="263" width="20" height="57" fill="url[(]#hatch[)]"\/>/g,
+  (_,x)=>'<rect x="'+x+'" y="263" width="20" height="57" fill="#193460"/>'+
+   '<g transform="translate('+x+' 263)"><rect x="2" y="2" width="16" height="53" fill="#ffe4a4" stroke="none"/><path d="M10 2V55M2 19H18M2 37H18" stroke="#193460" stroke-width="1.3"/></g>')
  .replace('</svg>', '<g fill="#ffe4a4" stroke="none"><path d="M505 36a22 22 0 1 0 22 29A24 24 0 0 1 505 36Z"/>'+
  Array.from({length:32},(_,i)=>'<circle cx="'+(34+i*127%550)+'" cy="'+(15+i*47%112)+'" r="'+(i%3?1:1.7)+'"/>').join('')+
- [69,111,489,531].map(x=>'<rect x="'+x+'" y="265" width="16" height="52"/>').join('')+'</g></svg>')
+ '</g></svg>')
 fs.writeFileSync('dist/evening.svg',evening)
