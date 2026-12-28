@@ -33,10 +33,7 @@ function Project({item,index}){
  repo&&h('a',{href:github+'/'+repo,className:'repo','aria-label':name+' on GitHub'},'View on GitHub ↗'))
 }
 function Campus(){
- return h('figure',null,h('label',{className:'campus'},
- h('input',{type:'checkbox','aria-label':'Show Low Library at night'}),
- h('span',{className:'scene'},h('img',{src:'library.svg',width:620,height:440,alt:'Line drawing of Low Memorial Library'}),h('img',{src:'evening.svg',alt:'',className:'night',width:620,height:440})),
- h('span',{className:'switch','aria-hidden':true},h('span',null,'☼ Day'),h('span',null,'☾ Night'))),
+ return h('figure',null,h('span',{className:'scene'},h('img',{src:'library.svg',width:620,height:440,alt:'Line drawing of Low Memorial Library'}),h('img',{src:'evening.svg',alt:'',className:'night',width:620,height:440})),
  h('figcaption',null,'Low Memorial Library   /   New York, NY'))
 }
 module.exports={Experience,Skills,Project,Campus}

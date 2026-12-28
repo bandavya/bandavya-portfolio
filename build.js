@@ -6,8 +6,34 @@ const link=(href,label,cls='')=>h('a',{href,className:cls,download:href===resume
 const {Project,Campus,Skills,Experience}=require('./sections')
 const nav=['Home','About','Education','Experience','Skills','Projects','Leadership','Contact']
 const socials=()=>h('div',{className:'links'},link(linkedin,'LinkedIn ↗'),link(github,'GitHub ↗'))
+// Apply the saved palette before the stylesheet loads to avoid a flash on return visits.
+function themeSetup(){
+ const root=document.documentElement
+ const key='portfolio-theme'
+ try{if(localStorage.getItem(key)==='dark') root.dataset.theme='dark'}catch{}
+ document.addEventListener('DOMContentLoaded',()=>{
+  const button=document.querySelector('.theme')
+  function apply(dark){
+   root.dataset.theme=dark?'dark':'light'
+   button.setAttribute('aria-checked',String(dark))
+  }
+  apply(root.dataset.theme==='dark')
+  button.hidden=false
+  button.addEventListener('click',()=>{
+   apply(root.dataset.theme!=='dark')
+   try{localStorage.setItem(key,root.dataset.theme)}catch{}
+  })
+  window.addEventListener('storage',e=>{if(e.key===key) apply(e.newValue==='dark')})
+ })
+}
+function ThemeSwitch(){
+ const icon=d=>h('svg',{width:20,height:20,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.7,strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true},h('path',{d}))
+ return h('button',{type:'button',className:'theme',role:'switch','aria-label':'Dark mode','aria-checked':false,hidden:true,title:'Switch between light and dark mode'},
+ icon('M17 12a5 5 0 1 1-10 0a5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5'),
+ icon('M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z'))
+}
 function Header(){
- return h('header',null,link('#home','BD.','logo'),
+ return h('header',null,h(ThemeSwitch),
  h('nav',{'aria-label':'Main'},...nav.map(n=>link('#'+n.toLowerCase(),n))),
  link(resume,'Resume ↓','download'))
 }
@@ -30,7 +56,7 @@ function App(){
  return h('html',{lang:'en'},h('head',null,h('meta',{charSet:'utf-8'}),h('meta',{name:'viewport',content:'width=device-width, initial-scale=1'}),
  h('title',null,'Bandavya Devireddy | Data Science & Software Engineering'),
  h('meta',{name:'description',content:'Columbia MS Data Science student and former Citi Technology Officer. Explore Bandavya Devireddy’s data engineering, machine learning and software projects.'}),
- h('link',{rel:'stylesheet',href:'style.css'})),
+ h('script',{dangerouslySetInnerHTML:{__html:'('+themeSetup.toString()+')()'}}),h('link',{rel:'stylesheet',href:'style.css'})),
  h('body',{id:'home'},link('#main','Skip to content','skip'),h(Header),
  h('main',{id:'main'},h(Intro),
  h(Section,{name:'About'},h('div',null,
