@@ -4,13 +4,13 @@ const {github,linkedin,email,resume}=require('./content')
 const links=[...html.matchAll(/(?:href|src)="([^"]+)"/g)].map(m=>m[1])
 for(const s of links){
  if(s.startsWith('#'))assert(html.includes('id="'+s.slice(1)+'"'))
- else if(s.includes(':'))assert([github,linkedin,'mailto:'+email,github+'/finpulse',github+'/readworks-read-along'].includes(s))
+ else if(s.includes(':'))assert([github,linkedin,'mailto:'+email,github+'/insurer-disclosures-event-study',github+'/handshake-apply-assist','https://handshake-apply-assist.vercel.app/',github+'/finpulse',github+'/readworks-read-along'].includes(s))
  else assert(fs.existsSync('dist/'+s))
 }
 assert.deepEqual(fs.readFileSync('dist/'+resume),fs.readFileSync('public/'+resume))
 assert.equal(html.match(/download=""/g).length,2)
-assert.equal(html.match(/class="project"/g).length,5)
-console.log('Verified',links.length,'references, 5 cards and PDF integrity')
+assert.equal(html.match(/class="project"/g).length,7)
+console.log('Verified',links.length,'references, 7 cards and PDF integrity')
 const widths=[320,375,430,768,820,1024,1280,1440]
 fs.writeFileSync('responsive.html',`<!doctype html><html lang="en"><meta charset="utf-8"><title>Layout checks</title>
 <style>body{font:16px system-ui;color:#14223d}iframe{display:block;border:1px solid #bbb;margin:12px 0}</style>

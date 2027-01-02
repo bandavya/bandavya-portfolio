@@ -72,9 +72,17 @@ function App(){
  h(Section,{name:'Education'},h(Rows,{items:schools})),
  h(Section,{name:'Experience'},h(Experience)),
  h(Section,{name:'Skills'},h(Skills)),
- h(Section,{name:'Projects'},h('div',{className:'grid'},...projects.map((item,index)=>h(Project,{item,index})))),
+ h(Section,{name:'Projects'},h('div',{className:'grid'},...projects.slice(0,4).map((item,index)=>h(Project,{item,index}))),
+ h('details',{className:'more'},h('summary',null,'More projects (3)'),h('div',{className:'grid'},...projects.slice(4).map((item,index)=>h(Project,{item,index:index+4}))))),
  h(Section,{name:'Leadership'},h('div',null,h('h3',null,'Columbia University'),h('p',null,'Volunteer | DSI Student Council'),h('h3',null,'NIT Trichy'),...leadership.map(([,role,group,body])=>h('article',{className:'company'},h('h4',null,role,' | ',group),h('p',null,body))))),
- h(Section,{name:'Contact'},h('div',null,h('p',null,'I’m available for summer 2027 internships. For opportunities or questions about my work, please reach me by email or LinkedIn.'),link('mailto:'+email,email,'email'),socials(),link(resume,'Download resume ↓','repo')))),
+ h(Section,{name:'Contact'},h('div',null,h('p',null,'I’m available for summer 2027 internships. For opportunities or questions about my work, send a message below or reach me by email or LinkedIn.'),link('mailto:'+email,email,'email'),socials(),link(resume,'Download resume ↓','repo'),
+ h('form',{action:'/api/contact',method:'post',id:'message-form'},
+ h('label',null,'Name',h('input',{name:'name',required:true,maxLength:100,autoComplete:'name'})),
+ h('label',null,'Email',h('input',{type:'email',name:'email',required:true,maxLength:254,autoComplete:'email'})),
+ h('input',{name:'website',hidden:true,autoComplete:'off',tabIndex:-1}),
+ h('label',null,'Message',h('textarea',{name:'message',rows:5,required:true,maxLength:3000})),
+ h('button',{className:'button',type:'submit'},'Send message'),
+ h('output',{role:'status','aria-live':'polite'})),h('script',{src:'contact.js',defer:true})))),
  h('footer',null,'© 2026 Bandavya Devireddy',link('#home','Back to top ↑'))))
 }
 fs.cpSync('public','dist',{recursive:true})

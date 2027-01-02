@@ -31,4 +31,4 @@ The build creates a static site in `dist/`. Open `dist/index.html` to preview th
 - `public/` contains the stylesheet and the public resume PDF. Review any replacement PDF for private contact details.
 - `vercel.json` specifies the build command and output directory.
 
-No environment variables or API keys are required.
+The static site builds without credentials. For contact submissions, connect a private Vercel Blob store to the project with BLOB_READ_WRITE_TOKEN. Run vercel dev for the API. The static development server alone does not handle submissions. Review or delete messages in Vercel Storage under messages/. No email notifications are sent. Keep the token out of Git.
