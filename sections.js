@@ -25,9 +25,9 @@ function Skills(){
  ...skills.map(([name,list,example])=>h('details',null,h('summary',null,h('span',{className:'category'},name),h('span',{className:'chips'},...list.map(item=>h('span',null,item)))),h('p',null,example))))
 }
 function Project({item,index}){
- const [name,field,description,stack,summary,detail,repo,demo]=item
+ const [name,date,field,description,stack,summary,detail,repo,demo]=item
  return h('article',{className:'project'},
- h('div',{className:'label'},'0'+(index+1)+'   /   '+field),
+ h('div',{className:'label'},h('span',null,'0'+(index+1)+'   /   '+field),h('span',{className:'project-date'},date)),
  h('h3',null,name),h('p',null,description),h('small',null,stack),
  h('details',null,h('summary',null,summary),h('p',null,detail)),
  repo&&h('a',{href:github+'/'+repo,className:'repo','aria-label':name+' on GitHub'},'View on GitHub ↗'),demo&&h('a',{href:demo,className:'repo'},'Try the demo ↗'))

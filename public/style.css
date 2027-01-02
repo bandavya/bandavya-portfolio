@@ -159,9 +159,6 @@ a:hover{transform:translateY(-2px)}
 @media(max-width:380px){.controls{gap:9px}.download,.download:hover{padding:9px 14px}}
 @media(min-width:1101px) and (max-width:1320px){header{gap:12px}nav{gap:13px}}
 
-.more{margin-top:24px;border-top:1px solid var(--line)}
-.more>summary{color:var(--blue);padding-block:18px}
-.more .grid{margin-top:4px}
 .project .repo+.repo{margin:0}
 #message-form{display:grid;gap:18px;margin-top:32px;max-width:600px;border-top:1px solid var(--line);padding-top:26px}
 #message-form label{font-weight:600;min-width:0}
@@ -169,3 +166,5 @@ a:hover{transform:translateY(-2px)}
 #message-form button{justify-self:start;cursor:pointer;font:600 16px 'Segoe UI',Arial,sans-serif}
 #message-form button:disabled{opacity:.7;cursor:wait}
 #message-form output{color:var(--blue)}
+.project .label{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:5px 12px}
+.project-date{white-space:nowrap;text-transform:none;letter-spacing:.03em;font-weight:500;color:var(--ink)}

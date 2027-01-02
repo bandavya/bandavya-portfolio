@@ -10,6 +10,8 @@ for(const s of links){
 assert.deepEqual(fs.readFileSync('dist/'+resume),fs.readFileSync('public/'+resume))
 assert.equal(html.match(/download=""/g).length,2)
 assert.equal(html.match(/class="project"/g).length,7)
+assert.equal(html.match(/class="project-date"/g).length,7)
+assert(!html.includes('More projects'))
 console.log('Verified',links.length,'references, 7 cards and PDF integrity')
 const widths=[320,375,430,768,820,1024,1280,1440]
 fs.writeFileSync('responsive.html',`<!doctype html><html lang="en"><meta charset="utf-8"><title>Layout checks</title>
